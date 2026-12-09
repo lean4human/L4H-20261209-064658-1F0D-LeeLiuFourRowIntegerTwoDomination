@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G_{4,n}=P_4\\square P_n$, where $P_t$ is the path on $t$ vertices.",
+      "id": "four-row-cartesian-grid",
+      "lean_fragment": "abbrev LeeLiuFourRow.grid (n : ℕ) : SimpleGraph (Fin 4 × Fin n) :=\n  pathGraph 4 □ pathGraph n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An integer $\\{2\\}$-dominating function assigns $f(v)\\in\\{0,1,2\\}$ to each vertex and satisfies $\\sum_{u\\in N[v]}f(u)\\ge 2$ for every vertex $v$. The closed neighbourhood $N[v]$ consists of $v$ and its neighbours.",
+      "id": "closed-neighborhood-domination",
+      "lean_fragment": "def LeeLiuFourRow.neighbors (n : ℕ) (v : Fin 4 × Fin n) : Finset (Fin 4 × Fin n) :=\n  (LeeLiuFourRow.grid n).neighborFinset v\n\n/-- Values lie in `{0, 1, 2}` and every closed neighbourhood has weight at least two. -/\ndef LeeLiuFourRow.IsTwoDominating (n : ℕ) (f : Fin 4 × Fin n → ℕ) : Prop :=\n  (∀ v, f v ≤ 2) ∧ ∀ v, 2 ≤ f v + ∑ u ∈ LeeLiuFourRow.neighbors n v, f u",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Section 1 also defines integer domination using nonnegative integer values. Replacing each value by $\\min(f(v),2)$ preserves feasibility and can only decrease total weight, so both formulations have the same minimum.",
+      "id": "nonnegative-weight-normalization",
+      "lean_fragment": "  (∀ v, f v ≤ 2) ∧ ∀ v, 2 ≤ f v + ∑ u ∈ LeeLiuFourRow.neighbors n v, f u\n\n/-- The minimum total weight of an integer `{2}`-dominating function. -/\nnoncomputable def LeeLiuFourRow.gamma2 (n : ℕ) : ℕ :=\n  sInf {w | ∃ f, LeeLiuFourRow.IsTwoDominating n f ∧ ∑ v, f v = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integer $\\{2\\}$-domination number $\\gamma_{\\{2\\}}(G_{4,n})$ is the minimum total weight $\\sum_{v\\in V(G_{4,n})} f(v)$ of an integer $\\{2\\}$-dominating function.",
+      "id": "minimum-attained-total-weight",
+      "lean_fragment": "noncomputable def LeeLiuFourRow.gamma2 (n : ℕ) : ℕ :=\n  sInf {w | ∃ f, LeeLiuFourRow.IsTwoDominating n f ∧ ∑ v, f v = w}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 49$,\n$$\\gamma_{\\{2\\}}(G_{4,n})=2n-\\left\\lfloor\\frac{n-9}{10}\\right\\rfloor.$$",
+      "id": "width-and-exact-formula",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 49 ≤ n → LeeLiuFourRow.gamma2 n = 2 * n - (n - 9) / 10",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Jia-Ying Lee and Chia-An Liu posed Conjecture 3.7 in The integer {2}-domination number of grids (arXiv:2502.00134v1, January 31, 2025, p. 18). Theorem 3.6 of that version gives the exact values for widths from 1 to 100.",
+      "id": "original-authors-and-evidence",
+      "lean_fragment": "/-- Jia-Ying Lee and Chia-An Liu, arXiv:2502.00134v1, Conjecture 3.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 49 ≤ n → LeeLiuFourRow.gamma2 n = 2 * n - (n - 9) / 10",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1200bb02023769f553ac4c7c0898aaf355f0538f",
+  "reading": {
+    "en": {
+      "contribution": "The formula determines the minimum total weight on every four-row grid of width at least 49. Increasing such a width by ten raises the optimum by nineteen because the floor term increases by one.",
+      "credit": "Jia-Ying Lee and Chia-An Liu posed Conjecture 3.7 and computed the finite range in Theorem 3.6 of arXiv:2502.00134v1. TrureTuring's pinned LeeLiuFourRowIntegerDomination.result proves the full formula at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "Theorem 3.6 computes the optimum on four-row grids for widths from 1 through 100. Conjecture 3.7 asks for one exact formula that applies to arbitrarily large widths.",
+      "statement": "Let $G_{4,n}=P_4\\square P_n$, where $P_t$ is the path on $t$ vertices. The integer $\\{2\\}$-domination number $\\gamma_{\\{2\\}}(G_{4,n})$ is the minimum total weight $\\sum_{v\\in V(G_{4,n})} f(v)$ of an integer $\\{2\\}$-dominating function. Prove that for every integer $n\\ge 49$,\n$$\\gamma_{\\{2\\}}(G_{4,n})=2n-\\left\\lfloor\\frac{n-9}{10}\\right\\rfloor.$$",
+      "title": "Lee–Liu Conjecture 3.7 on the integer {2}-domination number of four-row grids"
+    },
+    "zh": {
+      "contribution": "该公式确定每个宽度至少为 49 的四行网格图的最小总权重。宽度增加 10 时，取整项增加 1，所以最优值增加 19。",
+      "credit": "Jia-Ying Lee 与 Chia-An Liu 在 arXiv:2502.00134v1 中提出猜想 3.7，并在定理 3.6 计算有限范围。TrureTuring 的 LeeLiuFourRowIntegerDomination.result 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 证明了完整公式。",
+      "motivation": "定理 3.6 给出了四行网格图在宽度 1 至 100 的最优值。猜想 3.7 要求一个统一公式，适用于任意大的宽度。",
+      "statement": "设 $G_{4,n}=P_4\\square P_n$，其中 $P_t$ 表示有 $t$ 个顶点的路径图。整数 $\\{2\\}$-支配数 $\\gamma_{\\{2\\}}(G_{4,n})$ 是整数 $\\{2\\}$-支配函数的总权重 $\\sum_{v\\in V(G_{4,n})} f(v)$ 的最小值。证明对每个整数 $n\\ge 49$，\n$$\\gamma_{\\{2\\}}(G_{4,n})=2n-\\left\\lfloor\\frac{n-9}{10}\\right\\rfloor.$$",
+      "title": "Lee–Liu 关于四行网格图整数 {2}-支配数的猜想 3.7"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-064658-1F0D-LeeLiuFourRowIntegerTwoDomination",
+  "review_scope": {
+    "boundary_cases": "Fin restricts adjacency at the first and last indices, so the grid has ordinary path boundaries. The equality includes n = 49, where the value is 94, and n = 59, where the floor first rises from 4 to 5. Width 48 falls outside the hypothesis even though Theorem 3.6 gives its exact value.",
+    "correspondence": {
+      "conclusion": "For each eligible width the minimum weight equals 2n minus the floor of (n − 9)/10. This equality includes a lower bound for every feasible function and attainment at the stated value.",
+      "correspondence": "Shift both Fin coordinates up by one to identify them with the paper's indices. The Cartesian adjacency is exactly unit separation in one coordinate with the other coordinate fixed. The vertex is excluded from its neighbors and is added separately. The feasible weight set yields the minimum via sInf. Natural arithmetic agrees with the displayed floor expression on n ≥ 49.",
+      "definitions": "The grid is the Cartesian product of paths with four and n vertices. Feasible functions give each vertex a value in {0,1,2} with closed-neighborhood sum at least two at every vertex. The optimum is the least attained total weight.",
+      "hypotheses": "The height is fixed to four and the only hypothesis on the width is n ≥ 49. Every integer width in that range corresponds to exactly one natural number.",
+      "reviewer": "site-review-qZVyVo0zs8RMQexWPbGPs4_V_X4KJOOvPWq_2IKHXlU",
+      "scope": "The target is Conjecture 3.7 for all widths at least 49. Theorem 3.6 gives the values through 100 and overlaps on widths 49 through 100. Conjecture 2.5 concerns three rows and is a separate statement. The original authors receive conjecture and finite-result credit, and TrureTuring receives credit for the later formal proof.",
+      "source_statement": "Conjecture 3.7 on page 18 of Jia-Ying Lee and Chia-An Liu's arXiv:2502.00134v1, dated January 31, 2025, asks for the exact integer {2}-domination number of the four-row grid for every width at least 49. Section 4 repeats it on page 19."
+    },
+    "dependencies": "Mathlib supplies path graphs, Cartesian products, neighbor finsets and finite sums. The target has no proof input or computational cutoff. TrureTuring's pinned result, which uses a column reduction, a transfer certificate and an attaining construction, is separately checked as a proof of this target.",
+    "domains": "Width is a natural number at least 49. Vertices are Fin 4 × Fin n and each weight is a natural number bounded by two. Positive integer widths and these Lean widths are in bijection on the stated domain.",
+    "nonvacuity": "Width 49 satisfies the hypothesis. The constant-two assignment is feasible at every width because every closed neighborhood includes its own vertex, so the feasible weight set is nonempty and its natural-number minimum is attained.",
+    "preparer": "site-publication-1200bb02023769f553ac4c7c0898aaf355f0538f",
+    "reviewer": "site-review-qZVyVo0zs8RMQexWPbGPs4_V_X4KJOOvPWq_2IKHXlU",
+    "source_sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f",
+    "target_digest": "62b3dd847bf126928ec70176941541ddb4716eeb36773974af49c7cb285a0d8e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jia-Ying Lee",
+      "Chia-An Liu"
+    ],
+    "locator": "arXiv:2502.00134v1, Conjecture 3.7, p. 18, restated in Section 4 (p. 19).",
+    "path": "README.md",
+    "prior_credit": "Lee and Liu posed the conjecture and determined the values for widths 1 through 100 in Theorem 3.6. TrureTuring proves the formula at every width at least 49 in D5.S3.Combinatorics.Graph.Domination.LeeLiuFourRowIntegerDomination.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "1200bb02023769f553ac4c7c0898aaf355f0538f",
+    "sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f"
+  },
+  "source_digest": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f",
+  "sources": {
+    "README.md": {
+      "sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Fin\nimport Mathlib.Combinatorics.SimpleGraph.Hasse\nimport Mathlib.Combinatorics.SimpleGraph.Prod\n\nopen SimpleGraph\nopen scoped BigOperators\n\n/-- The four-row grid is the Cartesian product of the two path graphs. -/\nabbrev LeeLiuFourRow.grid (n : ℕ) : SimpleGraph (Fin 4 × Fin n) :=\n  pathGraph 4 □ pathGraph n\n\n/-- The open neighbourhood of a vertex of the four-row grid. -/\ndef LeeLiuFourRow.neighbors (n : ℕ) (v : Fin 4 × Fin n) : Finset (Fin 4 × Fin n) :=\n  (LeeLiuFourRow.grid n).neighborFinset v\n\n/-- Values lie in `{0, 1, 2}` and every closed neighbourhood has weight at least two. -/\ndef LeeLiuFourRow.IsTwoDominating (n : ℕ) (f : Fin 4 × Fin n → ℕ) : Prop :=\n  (∀ v, f v ≤ 2) ∧ ∀ v, 2 ≤ f v + ∑ u ∈ LeeLiuFourRow.neighbors n v, f u\n\n/-- The minimum total weight of an integer `{2}`-dominating function. -/\nnoncomputable def LeeLiuFourRow.gamma2 (n : ℕ) : ℕ :=\n  sInf {w | ∃ f, LeeLiuFourRow.IsTwoDominating n f ∧ ∑ v, f v = w}\n\n/-- Jia-Ying Lee and Chia-An Liu, arXiv:2502.00134v1, Conjecture 3.7. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 49 ≤ n → LeeLiuFourRow.gamma2 n = 2 * n - (n - 9) / 10\n",
+    "state": "preparing",
+    "target_digest": "62b3dd847bf126928ec70176941541ddb4716eeb36773974af49c7cb285a0d8e"
+  },
+  "target_id": "proposition"
+}
