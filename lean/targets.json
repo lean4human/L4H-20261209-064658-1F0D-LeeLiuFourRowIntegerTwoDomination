@@ -24,6 +24,30 @@
           "value": "该公式统一确定了所有宽度 $n\\ge49$ 的最优总权重，并给出这一范围内的增长关系 $\\gamma_{\\{2\\}}(G_{4,n+10})=\\gamma_{\\{2\\}}(G_{4,n})+19$。"
         }
       },
+      "review": {
+        "boundary_cases": "Fin restricts adjacency at the first and last indices, so the grid has ordinary path boundaries. The equality includes n = 49, where the value is 94, and n = 59, where the floor first rises from 4 to 5. Width 48 falls outside the hypothesis even though Theorem 3.6 gives its exact value.",
+        "correspondence": {
+          "conclusion": "For each eligible width the minimum weight equals 2n minus the floor of (n − 9)/10. This equality includes a lower bound for every feasible function and attainment at the stated value.",
+          "correspondence": "Shift both Fin coordinates up by one to identify them with the paper's indices. The Cartesian adjacency is exactly unit separation in one coordinate with the other coordinate fixed. The vertex is excluded from its neighbors and is added separately. The feasible weight set yields the minimum via sInf. Natural arithmetic agrees with the displayed floor expression on n ≥ 49.",
+          "definitions": "The grid is the Cartesian product of paths with four and n vertices. Feasible functions give each vertex a value in {0,1,2} with closed-neighborhood sum at least two at every vertex. The optimum is the least attained total weight.",
+          "hypotheses": "The height is fixed to four and the only hypothesis on the width is n ≥ 49. Every integer width in that range corresponds to exactly one natural number.",
+          "reviewer": "site-review-qZVyVo0zs8RMQexWPbGPs4_V_X4KJOOvPWq_2IKHXlU",
+          "scope": "The target is Conjecture 3.7 for all widths at least 49. Theorem 3.6 gives the values through 100 and overlaps on widths 49 through 100. Conjecture 2.5 concerns three rows and is a separate statement. The original authors receive conjecture and finite-result credit, and TrureTuring receives credit for the later formal proof.",
+          "source_statement": "Conjecture 3.7 on page 18 of Jia-Ying Lee and Chia-An Liu's arXiv:2502.00134v1, dated January 31, 2025, asks for the exact integer {2}-domination number of the four-row grid for every width at least 49. Section 4 repeats it on page 19."
+        },
+        "dependencies": "Mathlib supplies path graphs, Cartesian products, neighbor finsets and finite sums. The target has no proof input or computational cutoff. TrureTuring's pinned result, which uses a column reduction, a transfer certificate and an attaining construction, is separately checked as a proof of this target.",
+        "domains": "Width is a natural number at least 49. Vertices are Fin 4 × Fin n and each weight is a natural number bounded by two. Positive integer widths and these Lean widths are in bijection on the stated domain.",
+        "evidence": {
+          "audit_sha256": "228dda51e9829e5629fa140633bc920f4a84fcad3bda13f4a2da42c6ba593689",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1fe72d70b06a5d17a54f49a073d0dec21a9062c98af9f9918fa3ca91cac3cc7b"
+        },
+        "nonvacuity": "Width 49 satisfies the hypothesis. The constant-two assignment is feasible at every width because every closed neighborhood includes its own vertex, so the feasible weight set is nonempty and its natural-number minimum is attained.",
+        "preparer": "site-publication-1200bb02023769f553ac4c7c0898aaf355f0538f",
+        "reviewer": "site-review-qZVyVo0zs8RMQexWPbGPs4_V_X4KJOOvPWq_2IKHXlU",
+        "source_sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f",
+        "target_digest": "62b3dd847bf126928ec70176941541ddb4716eeb36773974af49c7cb285a0d8e"
+      },
       "source": {
         "authors": [
           "Jia-Ying Lee",
@@ -35,7 +59,7 @@
         "revision": "1200bb02023769f553ac4c7c0898aaf355f0538f",
         "sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "62b3dd847bf126928ec70176941541ddb4716eeb36773974af49c7cb285a0d8e"
     }
   }
