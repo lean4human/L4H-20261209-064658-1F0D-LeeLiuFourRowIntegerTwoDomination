@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At either endpoint of a path just the in-range consecutive vertex is adjacent along that coordinate, giving the same sides and corners as the paper's rectangle.",
+      "clause": "four-row-cartesian-grid",
+      "conclusion": "The indexed bijection preserves and reflects adjacency, so the Lean grid represents G₄,ₙ from the paper.",
+      "definitions": "Under (i,j) ↦ (i+1,j+1), Mathlib's pathGraph has adjacency at index difference one and its Cartesian product implements exactly the coordinate-wise adjacency of Section 1.",
+      "dependencies": "Mathlib's SimpleGraph.pathGraph and SimpleGraph.boxProd determine adjacency for the two coordinates.",
+      "hypotheses": "The paper assumes positive path orders. The fixed height is four and the conjecture's n ≥ 49 ensures the width is positive.",
+      "nonvacuity": "Already at n = 49 the grid has 196 vertices, with both horizontal and vertical path edges.",
+      "quantifiers": "The construction uses the same fixed four rows for each integer width n covered by the conjecture.",
+      "scope_and_credit": "Section 1 defines Gₘ,ₙ and Conjecture 3.7 specializes m to 4. The paper's separately numbered three-row conjecture fixes m to 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A boundary vertex uses its actual in-range neighbors and its own weight. There are no contributions across opposite grid edges.",
+      "clause": "closed-neighborhood-domination",
+      "conclusion": "IsTwoDominating holds precisely when every closed neighborhood has weight at least two and every vertex weight lies in {0,1,2}.",
+      "definitions": "A natural number at most two belongs to {0,1,2}. The open-neighbor finset excludes its center because the graph is loopless. Adding f(v) once gives the closed-neighborhood sum.",
+      "dependencies": "Mathlib's neighborFinset enumerates each adjacent vertex once, and the finite sum adds exactly their weights.",
+      "hypotheses": "The pointwise bound is exactly the bounded convention stated in the paper's abstract and Section 4. No fixed total weight is required for feasibility.",
+      "nonvacuity": "Setting every vertex weight to two satisfies every inequality using the center term alone.",
+      "quantifiers": "Every vertex is assigned one weight and both the value bound and the domination inequality apply pointwise to all vertices.",
+      "scope_and_credit": "The interpretation follows Lee and Liu's abstract on page 1 and Section 4 on page 18, with the source's Section 1 convention addressed by truncation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A value equal to two is left unchanged, and the same argument holds for the smaller neighborhoods at corners and edges.",
+      "clause": "nonnegative-weight-normalization",
+      "conclusion": "Bounded feasible assignments are allowed among all nonnegative assignments, and truncation takes any unbounded feasible assignment to a bounded one of no greater weight. The two minima agree.",
+      "definitions": "Replace a vertex value x by min(x,2). A closed neighborhood either retains all its original terms or contains a term clipped to two, which suffices by itself along with nonnegative terms.",
+      "dependencies": "The equivalence uses pointwise clipping and monotonicity of finite sums of natural numbers, with no result about the final formula required.",
+      "hypotheses": "Nonnegativity and the threshold two guarantee that a clipped neighborhood remains feasible. Truncation decreases or preserves each summand.",
+      "nonvacuity": "The constant-two assignment lies in both feasible families, so comparison of their least natural weights is meaningful.",
+      "quantifiers": "For every feasible nonnegative-integer assignment, apply the same truncation to each vertex and check the inequality at every vertex.",
+      "scope_and_credit": "Lee and Liu give the nonnegative definition in Section 1 on page 3 and the bounded version in Section 4 on page 18. For k = 2 the clipping argument identifies their optima.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At width 49 the constant-two function gives a feasible total of 392, which witnesses nonemptiness at the first width required by the paper.",
+      "clause": "minimum-attained-total-weight",
+      "conclusion": "A nonempty set of natural numbers has a least element equal to its sInf, so equality for gamma2 gives both a sharp lower bound and an attained weight.",
+      "definitions": "The sum uses all vertices in Fin 4 × Fin n. Its value is included in the set precisely when a feasible function realizes it.",
+      "dependencies": "The proof uses finite sums and the least-element property of natural numbers. The project dependency independently supplies attainment at the specific formula.",
+      "hypotheses": "The constant-two function shows nonemptiness. Each total is a natural number and hence bounded below by zero.",
+      "nonvacuity": "The feasible-weight set has a concrete member for every eligible width, and its infimum is attained by the function witnessing the least member.",
+      "quantifiers": "The set in gamma2 ranges over every natural total weight realized by some feasible function on the entire grid.",
+      "scope_and_credit": "Section 4 on page 18 defines the minimum across all feasible functions, and Conjecture 3.7 specifies its exact value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Width 49 is included with value 94. The transition from 58 to 59 raises the floor term from 4 to 5, and both widths are included.",
+      "clause": "width-and-exact-formula",
+      "conclusion": "The target asserts equality of the true optimum and the displayed arithmetic expression at every eligible width.",
+      "definitions": "Since n ≥ 49 implies n ≥ 9, the inner natural subtraction agrees with integer subtraction. Division by positive ten is the floor quotient. The quotient is at most n, so the outer subtraction also agrees with integer subtraction.",
+      "dependencies": "The arithmetic correspondence follows from natural-number division and the lower width bound, independently of any enumerated grid values.",
+      "hypotheses": "The Lean implication uses exactly the lower width threshold given in Conjecture 3.7, with no upper or congruence restriction.",
+      "nonvacuity": "For example, width 101 satisfies the hypothesis and gives the predicted optimum 193 outside the finite theorem's range.",
+      "quantifiers": "The proposition is universal over natural widths satisfying n ≥ 49, equivalent to quantifying over integers in that range without an upper bound.",
+      "scope_and_credit": "Conjecture 3.7 is posed on page 18 and repeated on page 19. The authors' Theorem 3.6 covers only widths at most 100, with overlap 49 through 100.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem 3.6 gives the width-49 and width-100 cases. Width 101 is the first conjecture case beyond that table.",
+      "clause": "original-authors-and-evidence",
+      "conclusion": "The frozen authors, preprint version and conjecture number match the title page and page 18. The paper's finite results agree with the formula on the 52 widths in their intersection.",
+      "definitions": "Both numbered statements use the same four-row Cartesian grid and the same integer {2}-domination minimum defined by the authors.",
+      "dependencies": "The title page, Theorem 3.6 on page 17, Conjecture 3.7 on page 18 and its page-19 restatement establish the attribution and the two ranges.",
+      "hypotheses": "The finite theorem's upper cutoff is 100, while the conjecture's lower cutoff is 49 and appears explicitly in the frozen proposition.",
+      "nonvacuity": "The formula agrees with the table at both overlap endpoints, yielding 94 at width 49 and 191 at width 100.",
+      "quantifiers": "Theorem 3.6 enumerates widths 1 through 100. Conjecture 3.7 concerns every integer width from 49 onward.",
+      "scope_and_credit": "Jia-Ying Lee and Chia-An Liu receive credit for the original conjecture and finite calculations. TrureTuring's fixed Lean declaration supplies the later proof at every width in the conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1fe72d70b06a5d17a54f49a073d0dec21a9062c98af9f9918fa3ca91cac3cc7b",
+  "repository": "lean4human/L4H-20261209-064658-1F0D-LeeLiuFourRowIntegerTwoDomination",
+  "reviewer_operation": "site-review-qZVyVo0zs8RMQexWPbGPs4_V_X4KJOOvPWq_2IKHXlU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The statement and its definitions in the frozen manuscript account for every restriction in Conjecture 3.7 of arXiv:2502.00134v1. Pages 1–3 and 18 specify the path product, the closed-neighborhood constraints, the function values and minimum weight. The conclusion on page 18 and its restatement on page 19 supply height four, the lower width threshold and the exact expression. Theorem 3.6 is finite evidence, and the three-row conjecture on page 11 has its own domain and formula. The fixed theorem verifies both attainment and the uniform lower bound for the full four-row claim.",
+  "source_digest": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f",
+  "target_id": "proposition"
+}
