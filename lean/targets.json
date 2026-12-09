@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-064658-1F0D-LeeLiuFourRowIntegerTwoDomination",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G_{4,n}=P_4\\square P_n$, where $P_t$ is the path on $t$ vertices. The integer $\\{2\\}$-domination number $\\gamma_{\\{2\\}}(G_{4,n})$ is the minimum total weight $\\sum_{v\\in V(G_{4,n})} f(v)$ of an integer $\\{2\\}$-dominating function. Prove that for every integer $n\\ge 49$,\n$$\\gamma_{\\{2\\}}(G_{4,n})=2n-\\left\\lfloor\\frac{n-9}{10}\\right\\rfloor.$$",
+          "title": "Lee–Liu Conjecture 3.7 on the integer {2}-domination number of four-row grids",
+          "value": "The formula determines the optimal weight uniformly over all widths $n\\ge49$ and gives $\\gamma_{\\{2\\}}(G_{4,n+10})=\\gamma_{\\{2\\}}(G_{4,n})+19$ on that range."
+        },
+        "zh": {
+          "statement": "设 $G_{4,n}=P_4\\square P_n$，其中 $P_t$ 表示有 $t$ 个顶点的路径图。整数 $\\{2\\}$-支配数 $\\gamma_{\\{2\\}}(G_{4,n})$ 是整数 $\\{2\\}$-支配函数的总权重 $\\sum_{v\\in V(G_{4,n})} f(v)$ 的最小值。证明对每个整数 $n\\ge 49$，\n$$\\gamma_{\\{2\\}}(G_{4,n})=2n-\\left\\lfloor\\frac{n-9}{10}\\right\\rfloor.$$",
+          "title": "Lee–Liu 关于四行网格图整数 {2}-支配数的猜想 3.7",
+          "value": "该公式统一确定了所有宽度 $n\\ge49$ 的最优总权重，并给出这一范围内的增长关系 $\\gamma_{\\{2\\}}(G_{4,n+10})=\\gamma_{\\{2\\}}(G_{4,n})+19$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jia-Ying Lee",
+          "Chia-An Liu"
+        ],
+        "locator": "arXiv:2502.00134v1, Conjecture 3.7, p. 18, restated in Section 4 (p. 19).",
+        "path": "README.md",
+        "prior_credit": "Lee and Liu posed the conjecture and determined the values for widths 1 through 100 in Theorem 3.6. TrureTuring proves the formula at every width at least 49 in D5.S3.Combinatorics.Graph.Domination.LeeLiuFourRowIntegerDomination.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "1200bb02023769f553ac4c7c0898aaf355f0538f",
+        "sha256": "4a7dcc7c0a0a17f409028c5d738b579f033bc534c152ffe56c2e8c8f7bce984f"
+      },
+      "state": "preparing",
+      "target_digest": "62b3dd847bf126928ec70176941541ddb4716eeb36773974af49c7cb285a0d8e"
+    }
+  }
 }
